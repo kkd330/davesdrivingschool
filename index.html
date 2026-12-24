@@ -7,358 +7,152 @@
   <meta name="description" content="Approved Class 1, Class 3, Class 5 & Air Brake (Q) driving school in NE Calgary, SE Calgary, Chestermere, Langdon & Strathmore. English, Punjabi, Hindi & Urdu instruction." />
   <style>
     :root {
-      --primary: #0f2c59;
-      --primary-dark: #091d3e;
-      --accent: #d97706;
-      --accent-hover: #b45309;
-      --whatsapp: #16a34a;
-      --whatsapp-hover: #15803d;
+      --blue: #0f2c59;
+      --blue-dark: #091b38;
+      --blue-light: #eff6ff;
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-light: #fef2f2;
+      --wa: #16a34a;
+      --wa-dark: #15803d;
       --bg: #f8fafc;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #475569;
       --border: #cbd5e1;
-      --light-blue: #eff6ff;
     }
-
-    * { box-sizing: border-box; scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      padding-bottom: 70px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 66px; }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
+    a { text-decoration: none; }
 
     /* Top Bar */
-    .topbar {
-      background: var(--primary-dark);
-      color: #e2e8f0;
-      font-size: 0.85rem;
-      padding: 0.45rem 1rem;
-      text-align: center;
-    }
-    .topbar strong { color: #fde68a; }
-    .topbar a { color: #fde68a; text-decoration: none; font-weight: 700; }
+    .topbar { background: var(--blue-dark); color: #e2e8f0; font-size: 0.85rem; padding: 0.45rem 1rem; text-align: center; border-bottom: 2px solid var(--red); }
+    .topbar a { color: #fca5a5; font-weight: 700; }
 
     /* Navbar */
-    nav {
-      background: var(--card);
-      border-bottom: 1px solid #e2e8f0;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
-    .nav-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0.85rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-    .brand {
-      text-decoration: none;
-      color: var(--primary);
-      font-weight: 800;
-      font-size: 1.2rem;
-      line-height: 1.2;
-    }
-    .brand span {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .nav-links {
-      display: none;
-      gap: 1.4rem;
-      align-items: center;
-    }
-    @media (min-width: 820px) { .nav-links { display: flex; } }
-    .nav-links a {
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    .nav-links a:hover { color: var(--primary); }
-
-    .nav-cta {
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-    }
-    .btn-sm {
-      padding: 0.55rem 0.9rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
+    nav { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(15,44,89,0.06); }
+    .nav-wrap { max-width: 1120px; margin: 0 auto; padding: 0.8rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { color: var(--blue); font-weight: 900; font-size: 1.2rem; line-height: 1.15; }
+    .brand span { color: var(--red); }
+    .brand small { display: block; color: var(--muted); font-size: 0.76rem; font-weight: 600; }
+    .nav-links { display: none; gap: 1.35rem; align-items: center; }
+    @media (min-width: 840px) { .nav-links { display: flex; } }
+    .nav-links a { color: var(--blue); font-weight: 700; font-size: 0.92rem; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-btns { display: flex; gap: 0.45rem; }
 
     /* Buttons */
-    .btn-primary { background: var(--accent); color: #fff; border: none; cursor: pointer; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-whatsapp { background: var(--whatsapp); color: #fff; border: none; cursor: pointer; }
-    .btn-whatsapp:hover { background: var(--whatsapp-hover); }
-    .btn-outline {
-      background: transparent;
-      color: #fff;
-      border: 2px solid rgba(255,255,255,0.75);
-    }
-    .btn-outline:hover { background: rgba(255,255,255,0.1); }
+    .btn { display: inline-block; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 700; color: #fff; text-align: center; transition: 0.15s; }
+    .btn-sm { padding: 0.55rem 0.9rem; font-size: 0.86rem; }
+    .btn-red { background: var(--red); }
+    .btn-red:hover { background: var(--red-dark); }
+    .btn-blue { background: var(--blue); }
+    .btn-blue:hover { background: var(--blue-dark); }
+    .btn-wa { background: var(--wa); }
+    .btn-wa:hover { background: var(--wa-dark); }
 
     /* Hero */
-    .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
-      color: #fff;
-      padding: 3rem 1rem 3.5rem;
-    }
-    .hero-grid {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      gap: 2rem;
-      align-items: center;
-    }
-    @media (min-width: 900px) {
-      .hero-grid { grid-template-columns: 1.25fr 0.95fr; }
-    }
-    .pill {
-      display: inline-block;
-      background: rgba(253, 230, 138, 0.18);
-      color: #fde68a;
-      border: 1px solid rgba(253, 230, 138, 0.4);
-      padding: 0.3rem 0.8rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 0.8rem;
-    }
-    .hero h1 {
-      font-size: 2.1rem;
-      line-height: 1.18;
-      margin: 0 0 0.8rem;
-    }
+    .hero { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 65%, #1e3a8a 100%); color: #fff; padding: 3.2rem 1rem 3.5rem; border-bottom: 4px solid var(--red); }
+    .hero-grid { max-width: 1120px; margin: 0 auto; display: grid; gap: 2rem; align-items: center; }
+    @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.25fr 0.95fr; } }
+    .pill { display: inline-block; background: var(--red); color: #fff; padding: 0.32rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 800; margin-bottom: 0.85rem; letter-spacing: 0.02em; }
+    .hero h1 { font-size: 2.15rem; line-height: 1.18; margin-bottom: 0.7rem; }
     @media (min-width: 768px) { .hero h1 { font-size: 2.65rem; } }
-    .punjabi-hero {
-      font-size: 1.05rem;
-      color: #fde68a;
-      font-weight: 600;
-      margin: 0 0 0.9rem;
-    }
-    .hero p.lead {
-      font-size: 1.05rem;
-      color: #e2e8f0;
-      margin: 0 0 1.4rem;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.4rem;
-    }
-    .hero-actions a {
-      padding: 0.9rem 1.3rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 1rem;
-      text-decoration: none;
-    }
-    .trust-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem 1.2rem;
-      font-size: 0.88rem;
-      color: #cbd5e1;
-    }
+    .punjabi { color: #fca5a5; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.85rem; }
+    .hero p { color: #e2e8f0; margin-bottom: 1.35rem; font-size: 1.02rem; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; font-size: 0.88rem; color: #cbd5e1; }
 
     /* Hero Quick Card */
-    .hero-card {
-      background: #fff;
-      color: var(--text);
-      border-radius: 14px;
-      padding: 1.5rem;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.22);
-    }
-    .hero-card h3 { margin: 0 0 0.3rem; color: var(--primary); font-size: 1.25rem; }
-    .hero-card p { margin: 0 0 1rem; font-size: 0.9rem; color: var(--muted); }
-    .quick-choice {
-      display: grid;
-      gap: 0.6rem;
-    }
-    .quick-choice a {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.85rem 1rem;
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      text-decoration: none;
-      color: var(--primary);
-      font-weight: 700;
-      transition: 0.15s;
-    }
-    .quick-choice a:hover {
-      border-color: var(--accent);
-      background: #fffbeb;
-    }
-    .quick-choice span.sub {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
+    .hero-box { background: #fff; color: var(--text); padding: 1.5rem; border-radius: 14px; border-top: 5px solid var(--red); box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
+    .hero-box h3 { color: var(--blue); margin-bottom: 0.25rem; font-size: 1.22rem; }
+    .hero-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.9rem; }
+    .quick-list { display: grid; gap: 0.55rem; }
+    .quick-list a { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0.95rem; background: var(--bg); border: 1.5px solid var(--border); border-radius: 9px; color: var(--blue); font-weight: 700; transition: 0.15s; }
+    .quick-list a:hover { border-color: var(--red); background: var(--red-light); }
+    .quick-list small { display: block; color: var(--muted); font-weight: 500; font-size: 0.79rem; }
+    .arrow { color: var(--red); font-weight: 900; font-size: 1.1rem; }
 
-    /* Sections */
+    /* Sections & Cards */
     section { padding: 3.2rem 1rem; }
     .container { max-width: 1120px; margin: 0 auto; }
-    .sec-head { text-align: center; max-width: 700px; margin: 0 auto 2.2rem; }
-    .sec-head .kicker {
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .sec-head h2 { margin: 0.3rem 0 0.6rem; font-size: 1.85rem; color: var(--primary); }
-    .sec-head p { margin: 0; color: var(--muted); }
+    .head { text-align: center; max-width: 700px; margin: 0 auto 2.1rem; }
+    .kicker { color: var(--red); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 0.25rem; }
+    .head h2 { color: var(--blue); font-size: 1.85rem; margin-bottom: 0.4rem; }
+    .head p { color: var(--muted); }
+    .grid { display: grid; gap: 1.25rem; }
+    @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
 
-    /* Program Cards */
-    .grid-3 {
-      display: grid;
-      gap: 1.25rem;
-    }
-    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
-
-    .prog-card {
-      background: var(--card);
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
-    }
-    .prog-card.featured {
-      border: 2px solid var(--accent);
-      position: relative;
-    }
-    .tag {
-      display: inline-block;
-      background: var(--light-blue);
-      color: var(--primary);
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      margin-bottom: 0.6rem;
-    }
-    .tag.gold { background: #fef3c7; color: #92400e; }
-    .prog-card h3 { margin: 0.2rem 0 0.4rem; color: var(--primary); font-size: 1.25rem; }
-    .prog-card p.desc { font-size: 0.92rem; color: var(--muted); margin: 0 0 0.9rem; }
-    .prog-card ul {
-      padding-left: 1.15rem;
-      margin: 0 0 1.2rem;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-    .prog-card li { margin-bottom: 0.38rem; }
+    .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 3px 10px rgba(15,44,89,0.05); }
+    .card.top { border: 2px solid var(--red); }
+    .badge { display: inline-block; background: var(--blue-light); color: var(--blue); font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.55rem; width: fit-content; }
+    .badge.red { background: var(--red-light); color: var(--red); }
+    .card h3 { color: var(--blue); margin-bottom: 0.4rem; font-size: 1.22rem; }
+    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.85rem; }
+    .card ul { padding-left: 1.15rem; font-size: 0.89rem; margin-bottom: 1.2rem; }
+    .card li { margin-bottom: 0.38rem; }
     .card-btns { display: grid; gap: 0.5rem; }
-    .card-btns a {
-      width: 100%;
-      padding: 0.78rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-align: center;
-      text-decoration: none;
-      display: block;
-    }
+    .card-btns a { width: 100%; padding: 0.78rem; font-size: 0.92rem; }
 
-    /* Yard & Contact Banner */
-    .yard-section { background: #eef2ff; }
-    .yard-box {
-      background: var(--primary);
-      color: #fff;
-      border-radius: 16px;
-      padding: 2.2rem 1.5rem;
-      display: grid;
-      gap: 1.5rem;
-      align-items: center;
-    }
-    @media (min-width: 820px) { .yard-box { grid-template-columns: 1.35fr 0.95fr; padding: 2.5rem; } }
-    .yard-box h2 { margin: 0 0 0.6rem; color: #fde68a; font-size: 1.7rem; }
-    .yard-box p { margin: 0 0 0.8rem; color: #e2e8f0; font-size: 0.96rem; }
-    .yard-btns { display: grid; gap: 0.75rem; }
-    .yard-btns a {
-      padding: 0.95rem 1.1rem;
-      border-radius: 10px;
-      font-weight: 700;
-      text-align: center;
-      text-decoration: none;
-      font-size: 0.98rem;
-    }
+    /* Why Us Strip */
+    .why-section { background: var(--blue-light); border-top: 1px solid #dbeafe; border-bottom: 1px solid #dbeafe; }
+    .why-grid { display: grid; gap: 1rem; }
+    @media (min-width: 768px) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
+    .why-item { background: #fff; padding: 1.25rem; border-radius: 12px; border-left: 4px solid var(--red); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .why-item h4 { color: var(--blue); margin-bottom: 0.3rem; font-size: 1rem; }
+    .why-item p { font-size: 0.86rem; color: var(--muted); }
 
-    /* Footer */
-    footer {
-      background: var(--primary-dark);
-      color: #cbd5e1;
-      text-align: center;
-      padding: 2rem 1rem;
-      font-size: 0.9rem;
-    }
-    footer a { color: #fde68a; text-decoration: none; }
+    /* Yard Banner */
+    .yard { background: linear-gradient(135deg, var(--blue-dark), var(--blue)); color: #fff; border-radius: 16px; padding: 2.2rem 1.5rem; display: grid; gap: 1.5rem; align-items: center; border-left: 6px solid var(--red); }
+    @media (min-width: 820px) { .yard { grid-template-columns: 1.4fr 1fr; padding: 2.5rem; } }
+    .yard h2 { color: #fff; margin-bottom: 0.55rem; font-size: 1.65rem; }
+    .yard h2 span { color: #fca5a5; }
+    .yard p { color: #e2e8f0; margin-bottom: 0.75rem; font-size: 0.95rem; }
+    .yard-btns { display: grid; gap: 0.7rem; }
 
-    /* Sticky Mobile Bottom Bar */
-    .mobile-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 100;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      box-shadow: 0 -2px 12px rgba(0,0,0,0.18);
-    }
-    .mobile-bar a {
-      padding: 0.9rem 0.5rem;
-      text-align: center;
-      font-weight: 800;
-      font-size: 0.95rem;
-      text-decoration: none;
-      color: #fff;
-    }
-    @media (min-width: 768px) { .mobile-bar { display: none; } }
+    /* Footer & Mobile Bar */
+    footer { background: var(--blue-dark); color: #cbd5e1; text-align: center; padding: 2rem 1rem; font-size: 0.88rem; border-top: 3px solid var(--red); }
+    footer a { color: #fca5a5; font-weight: 600; }
+    .mob-bar { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; z-index: 99; box-shadow: 0 -2px 10px rgba(0,0,0,0.2); }
+    .mob-bar a { padding: 0.9rem; text-align: center; color: #fff; font-weight: 800; font-size: 0.95rem; }
+    @media (min-width: 768px) { .mob-bar { display: none; } }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
   <div class="topbar">
-    Alberta Licensed School • NE Calgary Private Yard • WhatsApp/Call:
-    <a href="tel:14034045338">403-404-5338</a> or <a href="tel:14037021797">403-702-1797</a>
+    Alberta Licensed School • Large NE Calgary Yard • Call/WhatsApp:
+    <a href="tel:14034045338">403-404-5338</a> | <a href="tel:14037021797">403-702-1797</a>
   </div>
 
-  <!-- Navbar -->
   <nav>
-    <div class="nav-inner">
-      <a href="#" class="brand">
-        Dave's Driving School
-        <span>Calgary Class 1 • 3 • 5 &amp; Air Brake (Q)</span>
-      </a>
-
+    <div class="nav-wrap">
+      <a href="#" class="brand">Dave's <span>Driving School</span><small>Calgary Class 1 • 3 • 5 &amp; Air Brake (Q)</small></a>
       <div class="nav-links">
-        <a href="#commercial">Commercial (1, 3, Q)</a>
+        <a href="#commercial">Class 1, 3 &amp; Air Brake</a>
         <a href="#class5">Class 5 Car</a>
+        <a href="#why">Why Choose Us</a>
         <a href="#yard">NE Calgary Yard</a>
+      </div>
+      <div class="nav-btns">
+        <a href="https://wa.me." target="_blank" rel="noopener" class="btn btn-sm btn-wa">WhatsApp</a>
+        <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-sm btn-red">Book Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="pill">NE Calgary Yard Cohorts • 40% Upfront Deposit Plan</span>
+        <h1>Calgary's Trusted Commercial &amp; Class 5 Driving School</h1>
+        <p class="punjabi">ਪੰਜਾਬੀ • English • हिंदी • اردو ਵਿੱਚ ਪੂਰੀ ਸਿਖਲਾਈ</p>
+        <p>
+          Alberta Transportation approved training for <strong>Class 1 Semi-Trailer</strong>, <strong>Class 3 Commercial Truck</strong>,
+          <strong>Air Brake (Q-Endorsement)</strong>, and <strong>Class 5 Passenger Car</strong>.
+        </p>
+        <div class="hero-btns">
+          <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-red">Register / Book Online &rarr;</a>
