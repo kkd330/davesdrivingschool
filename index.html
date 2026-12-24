@@ -1,158 +1,103 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dave's Driving School | Calgary Class 1, 3, 5 &amp; Air Brake (Q) Training</title>
-  <meta name="description" content="Approved Class 1, Class 3, Class 5 & Air Brake (Q) driving school in NE Calgary, SE Calgary, Chestermere, Langdon & Strathmore. English, Punjabi, Hindi & Urdu instruction." />
-  <style>
-    :root {
-      --blue: #0f2c59;
-      --blue-dark: #091b38;
-      --blue-light: #eff6ff;
-      --red: #dc2626;
-      --red-dark: #b91c1c;
-      --red-light: #fef2f2;
-      --wa: #16a34a;
-      --wa-dark: #15803d;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #475569;
-      --border: #cbd5e1;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); line-height: 1.55; padding-bottom: 66px; }
-    @media (min-width: 768px) { body { padding-bottom: 0; } }
-    a { text-decoration: none; }
-
-    /* Top Bar */
-    .topbar { background: var(--blue-dark); color: #e2e8f0; font-size: 0.85rem; padding: 0.45rem 1rem; text-align: center; border-bottom: 2px solid var(--red); }
-    .topbar a { color: #fca5a5; font-weight: 700; }
-
-    /* Navbar */
-    nav { background: #fff; border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(15,44,89,0.06); }
-    .nav-wrap { max-width: 1120px; margin: 0 auto; padding: 0.8rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-    .brand { color: var(--blue); font-weight: 900; font-size: 1.2rem; line-height: 1.15; }
-    .brand span { color: var(--red); }
-    .brand small { display: block; color: var(--muted); font-size: 0.76rem; font-weight: 600; }
-    .nav-links { display: none; gap: 1.35rem; align-items: center; }
-    @media (min-width: 840px) { .nav-links { display: flex; } }
-    .nav-links a { color: var(--blue); font-weight: 700; font-size: 0.92rem; }
-    .nav-links a:hover { color: var(--red); }
-    .nav-btns { display: flex; gap: 0.45rem; }
-
-    /* Buttons */
-    .btn { display: inline-block; padding: 0.85rem 1.25rem; border-radius: 8px; font-weight: 700; color: #fff; text-align: center; transition: 0.15s; }
-    .btn-sm { padding: 0.55rem 0.9rem; font-size: 0.86rem; }
-    .btn-red { background: var(--red); }
-    .btn-red:hover { background: var(--red-dark); }
-    .btn-blue { background: var(--blue); }
-    .btn-blue:hover { background: var(--blue-dark); }
-    .btn-wa { background: var(--wa); }
-    .btn-wa:hover { background: var(--wa-dark); }
-
-    /* Hero */
-    .hero { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue) 65%, #1e3a8a 100%); color: #fff; padding: 3.2rem 1rem 3.5rem; border-bottom: 4px solid var(--red); }
-    .hero-grid { max-width: 1120px; margin: 0 auto; display: grid; gap: 2rem; align-items: center; }
-    @media (min-width: 880px) { .hero-grid { grid-template-columns: 1.25fr 0.95fr; } }
-    .pill { display: inline-block; background: var(--red); color: #fff; padding: 0.32rem 0.85rem; border-radius: 999px; font-size: 0.82rem; font-weight: 800; margin-bottom: 0.85rem; letter-spacing: 0.02em; }
-    .hero h1 { font-size: 2.15rem; line-height: 1.18; margin-bottom: 0.7rem; }
-    @media (min-width: 768px) { .hero h1 { font-size: 2.65rem; } }
-    .punjabi { color: #fca5a5; font-weight: 700; font-size: 1.05rem; margin-bottom: 0.85rem; }
-    .hero p { color: #e2e8f0; margin-bottom: 1.35rem; font-size: 1.02rem; }
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
-    .trust-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; font-size: 0.88rem; color: #cbd5e1; }
-
-    /* Hero Quick Card */
-    .hero-box { background: #fff; color: var(--text); padding: 1.5rem; border-radius: 14px; border-top: 5px solid var(--red); box-shadow: 0 12px 28px rgba(0,0,0,0.25); }
-    .hero-box h3 { color: var(--blue); margin-bottom: 0.25rem; font-size: 1.22rem; }
-    .hero-box p { color: var(--muted); font-size: 0.88rem; margin-bottom: 0.9rem; }
-    .quick-list { display: grid; gap: 0.55rem; }
-    .quick-list a { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0.95rem; background: var(--bg); border: 1.5px solid var(--border); border-radius: 9px; color: var(--blue); font-weight: 700; transition: 0.15s; }
-    .quick-list a:hover { border-color: var(--red); background: var(--red-light); }
-    .quick-list small { display: block; color: var(--muted); font-weight: 500; font-size: 0.79rem; }
-    .arrow { color: var(--red); font-weight: 900; font-size: 1.1rem; }
-
-    /* Sections & Cards */
-    section { padding: 3.2rem 1rem; }
-    .container { max-width: 1120px; margin: 0 auto; }
-    .head { text-align: center; max-width: 700px; margin: 0 auto 2.1rem; }
-    .kicker { color: var(--red); font-weight: 800; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 0.25rem; }
-    .head h2 { color: var(--blue); font-size: 1.85rem; margin-bottom: 0.4rem; }
-    .head p { color: var(--muted); }
-    .grid { display: grid; gap: 1.25rem; }
-    @media (min-width: 768px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-
-    .card { background: var(--card); border: 1px solid #e2e8f0; border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 3px 10px rgba(15,44,89,0.05); }
-    .card.top { border: 2px solid var(--red); }
-    .badge { display: inline-block; background: var(--blue-light); color: var(--blue); font-size: 0.76rem; font-weight: 700; padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.55rem; width: fit-content; }
-    .badge.red { background: var(--red-light); color: var(--red); }
-    .card h3 { color: var(--blue); margin-bottom: 0.4rem; font-size: 1.22rem; }
-    .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.85rem; }
-    .card ul { padding-left: 1.15rem; font-size: 0.89rem; margin-bottom: 1.2rem; }
-    .card li { margin-bottom: 0.38rem; }
-    .card-btns { display: grid; gap: 0.5rem; }
-    .card-btns a { width: 100%; padding: 0.78rem; font-size: 0.92rem; }
-
-    /* Why Us Strip */
-    .why-section { background: var(--blue-light); border-top: 1px solid #dbeafe; border-bottom: 1px solid #dbeafe; }
-    .why-grid { display: grid; gap: 1rem; }
-    @media (min-width: 768px) { .why-grid { grid-template-columns: repeat(4, 1fr); } }
-    .why-item { background: #fff; padding: 1.25rem; border-radius: 12px; border-left: 4px solid var(--red); box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
-    .why-item h4 { color: var(--blue); margin-bottom: 0.3rem; font-size: 1rem; }
-    .why-item p { font-size: 0.86rem; color: var(--muted); }
-
-    /* Yard Banner */
-    .yard { background: linear-gradient(135deg, var(--blue-dark), var(--blue)); color: #fff; border-radius: 16px; padding: 2.2rem 1.5rem; display: grid; gap: 1.5rem; align-items: center; border-left: 6px solid var(--red); }
-    @media (min-width: 820px) { .yard { grid-template-columns: 1.4fr 1fr; padding: 2.5rem; } }
-    .yard h2 { color: #fff; margin-bottom: 0.55rem; font-size: 1.65rem; }
-    .yard h2 span { color: #fca5a5; }
-    .yard p { color: #e2e8f0; margin-bottom: 0.75rem; font-size: 0.95rem; }
-    .yard-btns { display: grid; gap: 0.7rem; }
-
-    /* Footer & Mobile Bar */
-    footer { background: var(--blue-dark); color: #cbd5e1; text-align: center; padding: 2rem 1rem; font-size: 0.88rem; border-top: 3px solid var(--red); }
-    footer a { color: #fca5a5; font-weight: 600; }
-    .mob-bar { position: fixed; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1fr; z-index: 99; box-shadow: 0 -2px 10px rgba(0,0,0,0.2); }
-    .mob-bar a { padding: 0.9rem; text-align: center; color: #fff; font-weight: 800; font-size: 0.95rem; }
-    @media (min-width: 768px) { .mob-bar { display: none; } }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dave's Driving School | Calgary Class 1, 3, 5 & Air Brake (Q)</title>
+<style>
+:root{--b:#0f2c59;--d:#091b38;--r:#dc2626;--g:#16a34a;--bg:#f8fafc;--t:#1e293b;--m:#475569}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);line-height:1.55;padding-bottom:66px}
+@media(min-width:768px){body{padding-bottom:0}}
+a{text-decoration:none}
+.top{background:var(--d);color:#fff;font-size:.86rem;padding:.45rem;text-align:center;border-bottom:2px solid var(--r)}
+.top a{color:#fca5a5;font-weight:700}
+nav{background:#fff;border-bottom:1px solid #e2e8f0;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(15,44,89,.06)}
+.nw{max-width:1120px;margin:auto;padding:.65rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.8rem}
+.br{display:flex;align-items:center;gap:.65rem;color:var(--b);font-weight:900;font-size:1.15rem;line-height:1.15}
+.br img{height:48px;width:auto;object-fit:contain}
+.br span{color:var(--r)}
+.br small{display:block;color:var(--m);font-size:.74rem;font-weight:600}
+.nl{display:none;gap:1.3rem}@media(min-width:850px){.nl{display:flex}}
+.nl a{color:var(--b);font-weight:700;font-size:.92rem}
+.btn{display:inline-block;padding:.82rem 1.2rem;border-radius:8px;font-weight:700;color:#fff;text-align:center;cursor:pointer}
+.sm{padding:.52rem .85rem;font-size:.86rem}.r{background:var(--r)}.b{background:var(--b)}.g{background:var(--g)}
+.hero{background:linear-gradient(135deg,var(--d),var(--b));color:#fff;padding:3rem 1rem;border-bottom:4px solid var(--r)}
+.hg{max-width:1120px;margin:auto;display:grid;gap:2rem;align-items:center}
+@media(min-width:880px){.hg{grid-template-columns:1.25fr .95fr}}
+.pill{display:inline-block;background:var(--r);padding:.3rem .8rem;border-radius:99px;font-size:.82rem;font-weight:800;margin-bottom:.75rem}
+.hero h1{font-size:2.1rem;line-height:1.18;margin-bottom:.65rem}
+.pj{color:#fca5a5;font-weight:700;font-size:1.05rem;margin-bottom:.75rem}
+.hero p{color:#e2e8f0;margin-bottom:1.25rem}
+.hb{background:#fff;color:var(--t);padding:1.4rem;border-radius:14px;border-top:5px solid var(--r);box-shadow:0 10px 25px rgba(0,0,0,.22)}
+.hb h3{color:var(--b);margin-bottom:.25rem}.hb p{color:var(--m);font-size:.88rem;margin-bottom:.85rem}
+.ql{display:grid;gap:.55rem}
+.ql a{display:flex;justify-content:space-between;align-items:center;padding:.8rem .95rem;background:var(--bg);border:1.5px solid #cbd5e1;border-radius:9px;color:var(--b);font-weight:700}
+.ql small{display:block;color:var(--m);font-weight:500;font-size:.79rem}
+section{padding:3rem 1rem}.c{max-width:1120px;margin:auto}
+.hd{text-align:center;max-width:680px;margin:0 auto 2rem}
+.kc{color:var(--r);font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:.25rem}
+.hd h2{color:var(--b);font-size:1.8rem;margin-bottom:.35rem}.hd p{color:var(--m)}
+.steps{display:grid;gap:1rem}@media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
+.st{background:#fff;padding:1.3rem;border-radius:12px;border-top:4px solid var(--b);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.st strong{display:inline-block;background:var(--r);color:#fff;width:28px;height:28px;line-height:28px;text-align:center;border-radius:50%;margin-bottom:.5rem}
+.st h4{color:var(--b);margin-bottom:.3rem}.st p{font-size:.88rem;color:var(--m)}
+.gr{display:grid;gap:1.2rem}@media(min-width:768px){.gr{grid-template-columns:repeat(3,1fr)}}
+.cd{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between}
+.cd.tp{border:2px solid var(--r)}
+.bg{display:inline-block;background:#eff6ff;color:var(--b);font-size:.76rem;font-weight:700;padding:.24rem .62rem;border-radius:99px;margin-bottom:.5rem;width:fit-content}
+.bg.rd{background:#fef2f2;color:var(--r)}
+.cd h3{color:var(--b);margin-bottom:.4rem}.cd p{font-size:.9rem;color:var(--m);margin-bottom:.8rem}
+.cd ul{padding-left:1.15rem;font-size:.88rem;margin-bottom:1.15rem}.cd li{margin-bottom:.35rem}
+.cb{display:grid;gap:.5rem}
+.yd{background:linear-gradient(135deg,var(--d),var(--b));color:#fff;border-radius:16px;padding:2rem 1.5rem;display:grid;gap:1.4rem;align-items:center;border-left:6px solid var(--r)}
+@media(min-width:820px){.yd{grid-template-columns:1.4fr 1fr}}
+.yd h2{color:#fca5a5;margin-bottom:.5rem}.yd p{color:#e2e8f0;margin-bottom:.7rem}
+footer{background:var(--d);color:#cbd5e1;text-align:center;padding:1.8rem 1rem;font-size:.88rem;border-top:3px solid var(--r)}
+footer img{height:44px;width:auto;margin:0 auto .6rem;display:block}
+footer a{color:#fca5a5;font-weight:600}
+.mb{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;z-index:99}
+.mb a{padding:.9rem;text-align:center;color:#fff;font-weight:800}@media(min-width:768px){.mb{display:none}}
+</style>
 </head>
 <body>
-
-  <div class="topbar">
-    Alberta Licensed School • Large NE Calgary Yard • Call/WhatsApp:
-    <a href="tel:14034045338">403-404-5338</a> | <a href="tel:14037021797">403-702-1797</a>
-  </div>
-
-  <nav>
-    <div class="nav-wrap">
-      <a href="#" class="brand">Dave's <span>Driving School</span><small>Calgary Class 1 • 3 • 5 &amp; Air Brake (Q)</small></a>
-      <div class="nav-links">
-        <a href="#commercial">Class 1, 3 &amp; Air Brake</a>
-        <a href="#class5">Class 5 Car</a>
-        <a href="#why">Why Choose Us</a>
-        <a href="#yard">NE Calgary Yard</a>
-      </div>
-      <div class="nav-btns">
-        <a href="https://wa.me." target="_blank" rel="noopener" class="btn btn-sm btn-wa">WhatsApp</a>
-        <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-sm btn-red">Book Now</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero">
-    <div class="hero-grid">
-      <div>
-        <span class="pill">NE Calgary Yard Cohorts • 40% Upfront Deposit Plan</span>
-        <h1>Calgary's Trusted Commercial &amp; Class 5 Driving School</h1>
-        <p class="punjabi">ਪੰਜਾਬੀ • English • हिंदी • اردو ਵਿੱਚ ਪੂਰੀ ਸਿਖਲਾਈ</p>
-        <p>
-          Alberta Transportation approved training for <strong>Class 1 Semi-Trailer</strong>, <strong>Class 3 Commercial Truck</strong>,
-          <strong>Air Brake (Q-Endorsement)</strong>, and <strong>Class 5 Passenger Car</strong>.
-        </p>
-        <div class="hero-btns">
-          <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-red">Register / Book Online &rarr;</a>
+<div class="top">Alberta Licensed • NE Calgary Yard • Call/WhatsApp: <a href="tel:14034045338">403-404-5338</a> | <a href="tel:14037021797">403-702-1797</a></div>
+<nav><div class="nw">
+<a href="#" class="br"><img src="logo.png" alt="Dave's Driving School" onerror="this.style.display='none'"><div>Dave's <span>Driving School</span><small>Calgary Class 1 • 3 • 5 &amp; Air Brake (Q)</small></div></a>
+<div class="nl"><a href="#how">How to Start</a><a href="#commercial">Class 1, 3 &amp; Q</a><a href="#class5">Class 5 Car</a><a href="#yard">NE Yard</a></div>
+<div style="display:flex;gap:.45rem"><a data-wa="Please send me your pricing sheet." class="btn sm g">WhatsApp</a><a data-fm class="btn sm r">Book Now</a></div>
+</div></nav>
+<header class="hero"><div class="hg">
+<div><span class="pill">NE Calgary Yard Cohorts • 40% Upfront Deposit Plan</span><h1>Calgary's Trusted Commercial &amp; Class 5 Driving School</h1><p class="pj">ਪੰਜਾਬੀ • English • हिंदी • اردو ਵਿੱਚ ਪੂਰੀ ਸਿਖਲਾਈ</p><p>Approved training for Class 1 Semi-Trailer, Class 3 Commercial Truck, Air Brake (Q), and Class 5 Passenger Car.</p><div style="display:flex;flex-wrap:wrap;gap:.7rem"><a data-fm class="btn r">Register / Book Online &rarr;</a><a data-wa="Please send me the Punjabi/English price flyer." class="btn g">Price Flyer on WhatsApp</a></div></div>
+<div class="hb"><h3>1-Minute Registration</h3><p>Tap your license class below to open our simple form:</p><div class="ql">
+<a data-fm><div>Class 1 (Semi-Trailer)<small>NE Yard Cohort • 40% Deposit Plan</small></div><span style="color:var(--r)">&rarr;</span></a>
+<a data-fm><div>Class 3 (Commercial Truck)<small>Tandem Axle • Cohort Intake</small></div><span style="color:var(--r)">&rarr;</span></a>
+<a data-fm><div>Air Brake (Q-Endorsement)<small>Weekend Cohort at NE Yard</small></div><span style="color:var(--r)">&rarr;</span></a>
+<a data-fm><div>Class 5 Car &amp; Insurance Course<small>1-on-1 Door-to-Door Pickup</small></div><span style="color:var(--r)">&rarr;</span></a>
+</div></div></div></header>
+<section id="how" style="background:#eff6ff"><div class="c"><div class="hd"><span class="kc">Simple 3-Step Enrollment</span><h2>How to Start Your Training</h2></div><div class="steps">
+<div class="st"><strong>1</strong><h4>Fill Out the 1-Minute Form</h4><p>Choose your class, preferred language (Punjabi, English, Hindi, Urdu), and start date.</p></div>
+<div class="st"><strong>2</strong><h4>Get Pricing &amp; Cohort Date on WhatsApp</h4><p>We message you our clear price sheet and next NE Calgary yard intake or pickup time.</p></div>
+<div class="st"><strong>3</strong><h4>Lock Your Spot &amp; Start Driving</h4><p>Confirm with Interac e-Transfer (40% deposit plan for Class 1 &amp; 3) and begin training.</p></div>
+</div></div></section>
+<section id="commercial"><div class="c"><div class="hd"><span class="kc">Commercial Truck &amp; Air Brake</span><h2>Class 1, Class 3 &amp; Air Brake (Q) Programs</h2><p>NE Calgary yard cohorts + dedicated 1-on-1 in-cab road training.</p></div><div class="gr">
+<div class="cd tp"><div><span class="bg rd">Cohort Intake • 40% Deposit</span><h3>Class 1 (Semi-Trailer)</h3><p>Complete Alberta Class 1 Learning Pathway in Punjabi &amp; English.</p><ul><li>4 hrs class, 13 hrs NE yard &amp; 43 hrs 1-on-1 road</li><li>Includes 8-hr Air Brake (Q) module if needed</li><li>40% upfront Interac e-Transfer deposit plan</li></ul></div><div class="cb"><a data-fm class="btn r">Book Class 1 Cohort &rarr;</a><a data-wa="Please send Class 1 pricing and next cohort date." class="btn g">WhatsApp for Flyer</a></div></div>
+<div class="cd"><div><span class="bg">Commercial Upgrade</span><h3>Class 3 (Commercial Truck)</h3><p>Tandem-axle dump trucks, hydrovac &amp; construction vehicles.</p><ul><li>Pre-trip walk-around, backing &amp; road driving</li><li>Cohort start dates at our NE Calgary yard</li><li>40% upfront deposit option available</li></ul></div><div class="cb"><a data-fm class="btn b">Book Class 3 Training &rarr;</a><a data-wa="Interested in Class 3 Commercial Truck training." class="btn g">WhatsApp for Info</a></div></div>
+<div class="cd"><div><span class="bg">Weekend Cohort</span><h3>Air Brake (Q-Endorsement)</h3><p>Mandatory Alberta Q-Endorsement for air-brake trucks.</p><ul><li>6.5-hr approved classroom + truck practical</li><li>Weekend cohorts at our NE Calgary yard</li><li>Clear explanation in English &amp; Punjabi</li></ul></div><div class="cb"><a data-fm class="btn b">Reserve Weekend Seat &rarr;</a><a data-wa="When is the next Air Brake (Q) weekend course?" class="btn g">Ask Weekend Dates</a></div></div>
+</div></div></section>
+<section id="class5" style="background:#fff"><div class="c"><div class="hd"><span class="kc">Passenger Vehicle Training</span><h2>Class 5 Car Lessons &amp; Insurance Reduction</h2><p>1-on-1 lessons with free pickup in NE/SE Calgary, Chestermere, Langdon &amp; Strathmore.</p></div><div class="gr">
+<div class="cd tp"><div><span class="bg rd">Lower Your Auto Insurance</span><h3>Class 5 Insurance Reduction</h3><p>Alberta-approved driver education course for insurance discounts.</p><ul><li>15 hrs theory + 10 hrs 1-on-1 in-car training</li><li>Official Alberta Completion Certificate</li><li>Door-to-door home or work pickup</li></ul></div><div class="cb"><a data-fm class="btn r">Book Insurance Package &rarr;</a><a data-wa="Please send Class 5 Insurance Reduction pricing." class="btn g">WhatsApp for Flyer</a></div></div>
+<div class="cd"><div><span class="bg">1-on-1 &amp; Test Rental</span><h3>Class 5 (Basic Car) Package</h3><p>Calm, step-by-step lessons to pass your road test smoothly.</p><ul><li>Parallel/hill parking, lane changes &amp; highways</li><li>Brush-up lessons + dual-control car rental</li><li>English, Punjabi, Hindi &amp; Urdu support</li></ul></div><div class="cb"><a data-fm class="btn b">Book Class 5 Lessons &rarr;</a></div></div>
+<div class="cd"><div><span class="bg">Snow &amp; Ice Safety</span><h3>Winter Driving Preparation</h3><p>Build real confidence on icy Calgary roads &amp; highways.</p><ul><li>Braking on black ice &amp; skid control</li><li>Deerfoot &amp; Stoney Trail winter merging</li><li>Flexible 1-on-1 door-to-door pickup</li></ul></div><div class="cb"><a data-fm class="btn b">Book Winter Prep &rarr;</a></div></div>
+</div></div></section>
+<section id="yard"><div class="c"><div class="yd"><div><h2>Train at Our Large NE Calgary Commercial Yard</h2><p>Spacious private yard for stress-free backing, coupling, and pre-trip inspections. Call/WhatsApp: <strong>403-404-5338</strong> or <strong>403-702-1797</strong> • Email: <strong>drivingwithdds@gmail.com</strong></p></div><div style="display:grid;gap:.65rem"><a data-fm class="btn r">Open Registration Form &rarr;</a><a data-wa="I would like to visit the NE Calgary yard." class="btn g">Message Us on WhatsApp</a></div></div></div></section>
+<footer><img src="logo.png" alt="Dave's Driving School" onerror="this.style.display='none'"><strong>Dave's Driving School</strong> • Licensed Alberta Driver Training School • NE Calgary, AB • <a data-fm>Register Online</a></footer>
+<div class="mb"><a data-wa="Please send me your pricing sheet." class="g">WhatsApp Us</a><a data-fm class="r">Book Now</a></div>
+<script>
+const F=["https:/","https://google.com","forms","d","e","1FAIpQLSdpHroz5wY_Gl6w6ntwr9YUMnQAwy0mPitJT1Udmoo5s5k-pg","viewform?usp=header"].join("/");
+const W=["https:/","wa.me","14034045338"].join("/");
+document.querySelectorAll("[data-fm]").forEach(e=>{e.href=F;e.target="_blank";e.rel="noopener"});
+document.querySelectorAll("[data-wa]").forEach(e=>{e.href=W+"?text="+encodeURIComponent("Sat Sri Akal / Hello Dave's Driving School! "+e.getAttribute("data-wa"));e.target="_blank";e.rel="noopener"});
+</script>
+</body>
+</html>
